@@ -4,92 +4,135 @@
 
 The VIBE configuration form allows you to customize your VIBE desktop instance, including resource allocation and session duration.
 
-The form fields are dynamically generated. The available options depend on the type of resources associated with the account you select. This means that not all resources are available for all account types. For non-VIBE users, the UBELIX cost and billing scheme applies, including free tiers. Note that free tiers are intended for testing purposes only and come with limited resources and support.
+The form has two modes:
+
+- **Preset configurations**: Select a GPU type (RTX 4090 or RTX 6000 MIG 24g) and the core and memory resources are fixed for that hardware. Only the time limit, number of GPUs, and email notification need to be set.
+- **Custom**: Specify all resources manually. When Custom is selected, additional fields appear for account type, QoS, GPU type, cores, tasks, and memory. In this mode, the QoS and GPU type fields update dynamically based on the account you select. All other resource fields must be set manually -- consult the [Instance limits](#instance-limits) table to stay within allowed values.
 
 
 <!-- ![vibe_menu_application_list](../assets/images/vibe_menu_application_list.png) -->
 <div style="text-align: center;">
+  <!-- TODO: replace with updated screenshot showing the full Custom mode form -->
   <img src="../assets/images/VIBE_submission_form.png" alt="Centered image" style="display: block; margin: 0 auto;">
   <figcaption> VIBE configuration form.  
   </figcaption>
 </div>
 
-Here is an explanation of each field you can adjust according to your needs:
+Here is an explanation of each field:
 
 
-### Account
- Choose the appropriate account type based on your use case:
+### Time limit (hours)
 
- | Account  | Description | 
- | :------: | :---------: |
- | gratis   | Select this option for testing purposes with limited resources | 
- | invest   | Select this option if you are a VIBE user | 
- | paygo    | Select this option if you own a wc key of an independent project. You must use your project `wc_key`[^1] | 
- | teaching | Choose this option if you intend to use VIBE desktop for workshops or other teaching activities | 
-
-
-
-### wckey
-
-Enter your `wc_key` here to launch the VIBE desktop on a Pay-Go basis using your project's allocated resources. You must have an UBELIX project `wc_key` to use this option.
-
-### QoS
-
-Depending on the account type you selected, different Quality of Service (QoS) options are available. Your QoS options are displayed automatically once you have picked an account. The VIBE QoS `job_gpu_vibe` is assigned automatically when you select the `invest` account. The VIBE desktop can run on other QoS, but is currently supported on GPU partitions only. You must select an account and QoS that targets GPU nodes.
-
-VIBE subscribers have the highest QoS when requesting resources for the virtual desktop. This means VIBE users benefit from the highest priority for allocating dedicated VIBE hardware and the shortest waiting time to start their session. Note that VIBE hardware may be used by another QoS, such as the preemptable queue. If this is the case, a brief idle period (a few minutes) is needed to reclaim those resources for your session.
-
-Additional details on QoS and their usage can be found in the [UBELIX documentation on QoS](https://hpc-unibe-ch.github.io/runjobs/partitions/#qos).
-
-### GPU type
-
-Select from the available GPUs. VIBE's dedicated graphics cards are the `RTX 4090` and `RTX 6000 MIG 24G`. Use either of these if you are on the VIBE QoS. Other cards may be used if you run the VIBE desktop on a different QoS.
-
+Choose the duration for your VIBE session.
 
 ### Instance Size
 
- Define the amount of resources (CPU cores and RAM) for your session. Three default configurations are available:
+The primary configuration choice. Three options are available:
 
- | Instance size  | Number of cores | RAM size (GB) | note |
- | :----------- : | :-------------: | :-----------: | :--: |
- |      Small     |        4        |       16       | Good for small tasks such as browsing your files and opening small images |
- |      Medium    |        8        |       32       | For more demanding tasks that involve computations on your images, etc |
- |      Large     |        16       |        64      | For visualizing in 2D or 3D modest datasets and some modest computations |
- |      Custom    |        -        |         -      | Select this if you want to use a different configuration. |
+| Option | Cores/GPU | RAM/GPU | Max GPUs |
+| :----- | :-------: | :-----: | :------: |
+| RTX 4090 | 16 | 90 GB | 4 |
+| RTX 6000 MIG 24g | 8 | 90 GB | 4 |
+| Custom | user-defined | user-defined | - |
 
+Selecting a preset (RTX 4090 or RTX 6000 MIG 24g) configures the core and memory resources automatically. Select **Custom** to specify all resources manually using the fields below.
+
+---
+
+The following fields appear only when **Custom** is selected:
+
+### Account
+
+Choose the appropriate account type based on your use case:
+
+| Account | Description |
+| :-----: | :---------- |
+| gratis  | For testing purposes with limited resources |
+| invest  | For VIBE subscribers |
+| paygo   | For users with an independent project wckey. You must supply your project `wckey`[^1] |
+
+### wckey
+
+A valid project identifier for accounting. Required when using the `paygo` account. Leave empty for other account types.
+
+### QoS
+
+The available QoS options are filtered automatically based on the account you select. For the `invest` account, `job_gpu_vibe` is selected by default. The VIBE desktop is currently supported on GPU partitions only; you must select an account and QoS that targets GPU nodes.
+
+VIBE subscribers have the highest priority when requesting resources for the virtual desktop, meaning shorter waiting times and priority access to dedicated VIBE hardware. Note that VIBE hardware may be temporarily used by other QoS queues (such as the preemptable queue); a brief idle period of a few minutes may be needed to reclaim those resources.
+
+Additional details on QoS and their usage can be found in the [UBELIX documentation on QoS](https://hpc-unibe-ch.github.io/runjobs/partitions/#qos).
+
+### GPU Type
+
+The available GPU types are filtered based on the account and QoS selected. VIBE's dedicated GPUs are the `RTX 4090` and `RTX 6000 MIG 24gb`. Each GPU type limits the maximum cores and RAM per GPU -- see the [Instance limits](#instance-limits) table. Requests above these limits are rejected at launch.
+
+---
 
 ### Number of GPUs
 
-Select the number of GPUs you plan to use. By default, one GPU is assigned to your session. If you are unsure how many GPUs to use or how large your instance should be, use this [guide](../how-to-guides/determine-your-resource-needs.md) to determine your resource needs.
+The number of GPUs to request. Default is 1. This field is available for both preset and custom configurations.
 
-### Number of hours
+!!! note
+    This option is ignored if the selected QoS does not target GPU nodes.
 
-Choose the time allocated for your VIBE session.
+If you are unsure how many GPUs to use, refer to the [guide on determining your resource needs](../how-to-guides/determine-your-resource-needs.md).
+
+### Number of Cores (per task)
+
+*Custom only.* The number of CPU cores reserved for each task. Total CPU cores = **Number of tasks** x **Number of Cores (per task)**.
+
+- For ordinary programs (GUI tools, Python scripts, multi-threaded software): keep **Number of tasks** at 1 and enter the total cores you need here.
+- For MPI programs: this is the number of threads each MPI process may use. In RELION, this corresponds to "Number of threads".
+
+### Number of tasks
+
+*Custom only.* The number of separate processes running in parallel, each with its own allocated cores and memory.
+
+- For ordinary programs: keep this at 1.
+- For MPI programs: set this to the number of MPI processes you will start (e.g. `mpirun -n N`). In RELION, this is "Number of MPI procs". MPI cannot start more processes than tasks.
+
+!!! example
+    RELION with 3 tasks and 2 cores per task: set MPI procs = 3, threads = 2 --> 6 total CPU cores.
+
+### Memory per Core (GB)
+
+*Custom only.* System RAM (not GPU memory) allocated per CPU core. Default: 4 GB. Total RAM = **Number of tasks** x **Number of Cores (per task)** x **Memory per Core**.
+
+!!! example
+    3 tasks x 2 cores x 15 GB = 90 GB total RAM.
 
 ### Session Configuration
 
-By changing the "Standard" session configuration, you can customize your session — for example, by adding environment variables or loading custom modules. This option is recommended for advanced users only.
+*Custom only.* Select **Advanced Settings** to access the Environment Setup text area.
 
+### Environment Setup
+
+*Custom only.* Load additional software modules or define environment variables to apply when your session starts. For example:
+
+```
+module load CUDA
+module load Anaconda3
+```
 
 !!! Warning
-    Changing the session configuration may break your session in unexpected ways. Only use this option if you know what you are doing. Get in touch with the VIBE support team for guidance on how to customize your session this way.
+    Modifying the session configuration may cause unexpected behavior. Only use this option if you know what you are doing. Contact the VIBE support team for guidance.
 
-### Email on start
+### Email On Start
 
-If your session is queued for some time, you can provide a valid email address to receive a notification once your session begins.
+Check this box and provide a valid email address to receive a notification when your queued session starts. Useful when your session may wait in the queue.
 
 ## Instance limits
 
-The maximum instance size for VIBE users depends on the GPU you select. The table below displays the configuration limits for VIBE dedicated hardware:
-
+The maximum instance size depends on the GPU you select. The table below shows the configuration limits for VIBE dedicated hardware:
 
 
 === "VIBE subscription"
 
-    |  GPU type        | Number of cores | RAM size (GB) per graphic card | number of GPUs | Time in hours |
-    | :------------- : | :-------------: | :----------------------------: | :------------: | :-----------: |
-    |      RTX 4090    |        16       |            90                  |         4      |       24      |
-    | RTX 6000 MIG 24G |        8        |            90                  |         4      |       24      |
+    |  GPU type        | Number of cores | RAM size (GB) per GPU | Number of GPUs | Time in hours |
+    | :------------- : | :-------------: | :-------------------: | :------------: | :-----------: |
+    |      RTX 4090    |        16       |          90           |       4        |       24      |
+    | RTX 6000 MIG 24G |        8        |          90           |       4        |       24      |
 
 
 === "VIBE test (Temporarily available only)"
