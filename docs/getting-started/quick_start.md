@@ -27,9 +27,11 @@ To use the VIBE desktop you will need:
 
 1. Go to [https://ondemand.hpc.unibe.ch](https://ondemand.hpc.unibe.ch). In the navigation bar, click on **"My Interactive Sessions"**. You will see a list of available interactive applications such as VS Code server, Jupyter Notebook, and VIBE Desktop. Select the **VIBE Desktop**. Currently there are 3 version of the VIBE desktop available as described below:
 
-    - **VIBE Desktop 2026xxxx**: This is the stable version of VIBE. Contains apps and workflows that have been partially tested by us and we consider them "stable". Duration and system configuration (hardware) can be adjusted by the user.
-    - **VIBE Desktop Demo 2026xxxx**: Session preconfigured with limited resources (4 cores, 16GB RAM, no GPU and 1 hour duration), just for people who want to have a feeling about the VIBE environment, no for serious computation. 
-    - **VIBE Desktop testing 2026xxxx**: This is the experimental version that contains new apps or features for being tested or requested by the users before they are pushed to the stable version. Duration and system configuration (hardware) can be adjusted by the user.
+    - **VIBE Desktop 20260915**: This is the stable version of VIBE. Contains apps and workflows that have been partially tested by us and we consider them "stable". Duration and system configuration (hardware) can be adjusted by the user.
+    - **VIBE Desktop Demo 20260915**: Session preconfigured with limited resources (4 cores, 16GB RAM, no GPU and 1 hour duration), just for people who want to have a feeling about the VIBE environment, not for serious computation.
+    - **VIBE Desktop Testing 20260915**: This is the experimental version that contains new apps or features for being tested or requested by the users before they are pushed to the stable version. Duration and system configuration (hardware) can be adjusted by the user.
+
+    The date in each name (e.g. `20260915`) reflects when that version was built and will change with new releases.
 
 The VIBE Desktop Demo is available for all all user with access on UBELIX. During the current testing period, **the full VIBE Desktop versions (stable and testing) are accessible for free**. Please get in touch with us if you want to try the full versions of the Desktop. 
 
@@ -37,25 +39,25 @@ The VIBE Desktop Demo is available for all all user with access on UBELIX. Durin
     The test version of the desktop is free of charge and meant to be used just for testing purpose and will be available for limited period of time.
 
 
-2. Adjust the **VIBE system configuration form**: Once you select the VIBE desktop application, you will arrive the **system configuration form**. This is where you will define the parameters for your session. For more details on the configuration options, see the [VIBE system configuration form documentation](../in-depth-explanations/vibe_configuration_form.md). 
+2. Adjust the **VIBE system configuration form**: Once you select the VIBE desktop application, you will arrive at the **system configuration form**. This is where you will define the parameters for your session. For more details on the configuration options, see the [VIBE system configuration form documentation](../in-depth-explanations/vibe_configuration_form.md).
 
-Adjust the form accordingly to your use case. As an example, use parameters defined in the table bellow to set your system configuration. Note that currently you can use the VIBE subscription account (or Queue) where you will get VIBE own dedicated resources (hardware) and no waiting time if resources are available. and a free account 
+Adjust the form according to your use case. VIBE subscribers can use the preset GPU configurations (RTX 4090 or RTX 6000 MIG 24g), which fix the core and memory allocation automatically to the maximum resources allowed per instance. Users without a VIBE subscription can use the **Custom** instance option with the accounts below. Example parameters are shown in the tables:
 
 
 === "VIBE subscription"
-    
-    | Account   | wckey   |      QoS       |   GPU Type        |   Instance Size |  Time in hours  |
-    | :-------: | :-----: | :------------: | :---------------: | :-------------: | :-------------------: |
-    |   invest  |   -     | job_gpu_vibe   | RTX 6000 MIG 24gb |       Medium    |           1           |
-    |   invest  |   -     | job_gpu_vibe   |     RTX 4090      |       Large     |           1           |
-    
 
-=== "no VIBE subscription (Available only temporary)"
-    
-    | Account   |           wckey        |      QoS            |   GPU Type |   Instance Size |  Time in hours  |
-    | :-------: | :---------------------: | :-----------------: | :--------: | :-------------: | :-------------------: |
-    |   gratis  |             -           | job_gpu_preemptable |   RTX 4090 |       Medium    |           1           |
-    |   paygo   | `<your_project_wc_key>` |       job_gpu       |   RTX 4090 |       Medium    |           1           |
+    | Instance | Cores/GPU | RAM/GPU | Number of GPUs | Time in hours |
+    | :-----------: | :-------: | :-----: | :------------: | :-----------: |
+    | RTX 4090 | 16 | 90 GB | 1-4 | 1–24 |
+    | RTX 6000 MIG 24g | 8 | 90 GB | 1-4 | 1–24 |
+
+
+=== "no VIBE subscription (Available only temporarily)"
+
+    | Instance | Account | wckey | QoS | GPU Type | Number of GPUs | Time in hours |
+    | :-----------: | :-----: | :---: | :-: | :------: | :------------: | :-----------: |
+    | Custom | gratis | - | job_gpu_preemptable | RTX 4090 | 1 | 1-24 |
+    | Custom | paygo | `<your_project_wc_key>` | job_gpu | RTX 4090 | 1 | 1-24 |
 
 !!! note 
 
@@ -63,10 +65,7 @@ Adjust the form accordingly to your use case. As an example, use parameters defi
 
 
 
-Set the system configuration of your VIBE instance by filling the form with the parameters indicated bellow:
-
-
-
+<!-- TODO: replace with updated screenshot showing the current Instance Size dropdown -->
 ![vibe\_configuration\_form](../assets/images/VIBE_submission_form_quick_start.png)
 
 3. **Launch the desktop**: Once you've configured your session, click on the blue **"Launch"** button. It may take a few minutes for your session to start. Please be patient while the system prepares your environment.
