@@ -41,7 +41,7 @@ The VIBE Desktop Demo is available for all all user with access on UBELIX. Durin
 
 2. Adjust the **VIBE system configuration form**: Once you select the VIBE desktop application, you will arrive at the **system configuration form**. This is where you will define the parameters for your session. For more details on the configuration options, see the [VIBE system configuration form documentation](../in-depth-explanations/vibe_configuration_form.md).
 
-Adjust the form according to your use case. VIBE subscribers can use the preset GPU configurations (RTX 4090 or RTX 6000 MIG 24g), which fix the core and memory allocation automatically. Users without a VIBE subscription can use the **Custom** instance option with the accounts below. Example parameters are shown in the tables:
+Adjust the form according to your use case. VIBE subscribers can use the preset GPU configurations (RTX 4090 or RTX 6000 MIG 24g), which fix the core and memory allocation automatically to the maximum resources allowed per instance. Users without a VIBE subscription can use the **Custom** instance option with the accounts below. Example parameters are shown in the tables:
 
 
 === "VIBE subscription"
