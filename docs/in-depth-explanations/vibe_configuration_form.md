@@ -67,7 +67,7 @@ Additional details on QoS and their usage can be found in the [UBELIX documentat
 
 ### GPU Type
 
-The available GPU types are filtered based on the account and QoS selected. VIBE's dedicated GPUs are the `RTX 4090` and `RTX 6000 MIG 24gb`. Each GPU type limits the maximum cores and RAM per GPU -- see the [Instance limits](#instance-limits) table. Requests above these limits are rejected at launch.
+The available GPU types are filtered based on the account and QoS selected. VIBE's dedicated GPUs are the `RTX 4090` and `RTX 6000 MIG 24gb`. Each GPU type limits the maximum cores and RAM per GPU -- see the [Instance limits](#instance-limits) table. Additional GPU types may be available under the `gratis` account using the preemptable QoS, subject to standard UBELIX resource policies. For more information, see the [UBELIX documentation on preemptable QoS](https://hpc-unibe-ch.github.io/runjobs/scheduled-jobs/preemption/#preemptable-qos).
 
 ---
 
