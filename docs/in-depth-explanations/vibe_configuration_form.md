@@ -47,9 +47,11 @@ Choose the appropriate account type based on your use case:
 
 | Account | Description |
 | :-----: | :---------- |
+| VIBE-USER  | The default account. Display the two types of default configurations for VIBE users |
 | gratis  | For testing purposes with limited resources |
-| invest  | For VIBE subscribers |
+| invest  | For those who wants to run the VIBE desktop with their own hardware  |
 | paygo   | For users with an independent project wckey. You must supply your project `wckey`[^1] |
+| teaching | For teaching or training activities only. You must supply a teaching reservation ID |
 
 ### wckey
 
